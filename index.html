@@ -6,7 +6,7 @@
 <script>(()=>{
 const S='SYFIodORHmE+GHrwe6ABUw==',N=1000000,K='dsht-k',u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const f=document.querySelector('form'),b=f.querySelector('button'),m=f.querySelector('p'),pw=document.getElementById('pw');
-const data=fetch('site.enc').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});data.catch(()=>{});
+const data=fetch('site.enc',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});data.catch(()=>{});
 async function show(raw){const e=new Uint8Array(await data);const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);let p;
  try{p=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:e.slice(0,12)},k,e.slice(12)))}catch(x){return false}
  sessionStorage.setItem(K,btoa(String.fromCharCode(...raw)));
